@@ -1,0 +1,1161 @@
+
+========================================================
+PRACTICAL 1: RESUME USING HTML AND CSS
+========================================================
+
+PS: Create a resume using HTML and CSS.
+
+CODE:
+
+<!DOCTYPE html>
+<!-- Browser ko batata hai ki HTML5 document hai -->
+
+<html>
+<!-- HTML document start -->
+
+<head>
+<!-- Head mein page ki settings hoti hain -->
+
+<title>My Resume</title>
+<!-- Browser tab ka title -->
+
+<style>
+/* CSS se webpage ko design karte hain */
+
+body {
+    font-family: Arial; /* Text ka font */
+    background: lightgray; /* Background color */
+}
+
+.container {
+    width: 600px; /* Container ki width */
+    margin: auto; /* Center mein lane ke liye */
+    background: white; /* Container ka color */
+    padding: 20px; /* Andar spacing */
+}
+
+h1 {
+    color: blue; /* Heading ka color */
+    text-align: center; /* Heading center */
+}
+
+h2 {
+    color: darkblue;
+    border-bottom: 1px solid black;
+}
+</style>
+</head>
+
+<body>
+<!-- Body mein visible content hota hai -->
+
+<div class="container">
+<!-- Div content ko group karta hai -->
+
+<h1>Akshra Singh</h1>
+<!-- Main heading -->
+
+<p>Email: akshra@gmail.com</p>
+<!-- Paragraph mein email -->
+
+<p>Phone: 9876543210</p>
+
+<h2>Career Objective</h2>
+<p>To become a Software Engineer.</p>
+
+<h2>Education</h2>
+<p>B.Tech CSE - PCU Pune</p>
+
+<h2>Skills</h2>
+<p>HTML, CSS, JavaScript, C++</p>
+
+<h2>Projects</h2>
+<p>CampusCart</p>
+
+</div>
+</body>
+</html>
+
+OUTPUT: Resume display hoga.
+
+
+========================================================
+PRACTICAL 2: LOGIN PAGE USING BOOTSTRAP
+========================================================
+
+PS: Design a Login Page using HTML, CSS and Bootstrap.
+
+CODE:
+
+<!DOCTYPE html>
+<!-- HTML5 document declare karta hai -->
+
+<html>
+<head>
+<title>Login Page</title>
+
+<!-- Bootstrap ki ready-made styling connect ki -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+<!-- Background light rakha -->
+
+<div class="container mt-5">
+<!-- Container aur top margin diya -->
+
+<div class="card p-4 mx-auto" style="max-width:400px">
+<!-- Card banaya, padding aur center alignment diya -->
+
+<h2 class="text-center">Login</h2>
+
+<form>
+<!-- Form user details collect karta hai -->
+
+<input type="email" class="form-control mb-3"
+placeholder="Enter Email" required>
+<!-- Email input field -->
+
+<input type="password" class="form-control mb-3"
+placeholder="Enter Password" required>
+<!-- Password input field -->
+
+<input type="checkbox">
+<!-- Checkbox create kiya -->
+
+Remember Me
+
+<br><br>
+<!-- Line break diya -->
+
+<button type="submit" class="btn btn-primary w-100">
+Login
+</button>
+<!-- Submit button -->
+
+<a href="#">Forgot Password?</a>
+<!-- Link create kiya -->
+
+</form>
+</div>
+</div>
+
+</body>
+</html>
+
+OUTPUT: Login form display hoga.
+
+
+========================================================
+PRACTICAL 3: FEEDBACK FORM
+========================================================
+
+PS: Create a Feedback Form using HTML, CSS and Bootstrap.
+
+CODE:
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Feedback Form</title>
+
+<!-- Bootstrap CSS connect ki -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+<!-- Main container -->
+
+<div class="card p-4">
+<!-- Form ke liye card -->
+
+<h2>Feedback Form</h2>
+
+<form>
+
+<!-- User ka name enter karne ke liye -->
+<input type="text" class="form-control mb-3"
+placeholder="Enter Name" required>
+
+<!-- User ka email -->
+<input type="email" class="form-control mb-3"
+placeholder="Enter Email" required>
+
+<!-- Rating select karne ke liye -->
+<select class="form-select mb-3">
+<option>Excellent</option>
+<option>Good</option>
+<option>Average</option>
+</select>
+
+<!-- Feedback likhne ke liye textarea -->
+<textarea class="form-control mb-3"
+placeholder="Enter Feedback"></textarea>
+
+<!-- Submit button -->
+<button class="btn btn-success">Submit</button>
+
+</form>
+</div>
+</div>
+</body>
+</html>
+
+OUTPUT: Feedback form with name, email, rating and comments.
+
+
+========================================================
+PRACTICAL 4: AJAX USING XMLHTTPREQUEST
+========================================================
+
+PS: Create an AJAX program for fetching remote data using XMLHttpRequest.
+
+CODE:
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>AJAX Data Fetching</h2>
+
+<!-- Button click par data fetch hoga -->
+<button onclick="getData()">Fetch Data</button>
+
+<!-- Result display karne ki jagah -->
+<p id="result"></p>
+
+<script>
+// JavaScript code start
+
+function getData() {
+
+    // XMLHttpRequest object create kiya
+    let xhr = new XMLHttpRequest();
+
+    // GET method se server ko request bheji
+    xhr.open("GET",
+    "https://jsonplaceholder.typicode.com/posts/1",
+    true);
+
+    // Server ka response aane par function chalega
+    xhr.onload = function() {
+
+        // Status 200 means request successful
+        if(xhr.status == 200) {
+
+            // JSON data ko JavaScript object banaya
+            let data = JSON.parse(xhr.responseText);
+
+            // Server ka title webpage par display kiya
+            document.getElementById("result").innerHTML =
+            data.title;
+        }
+    };
+
+    // Request server ko send ki
+    xhr.send();
+}
+
+</script>
+</body>
+</html>
+
+OUTPUT: Remote server se post title display hoga.
+
+
+========================================================
+PRACTICAL 5: FORM VALIDATION USING JAVASCRIPT
+========================================================
+
+PS: Create a program to perform Form Validation using JavaScript.
+
+CODE:
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Registration Form</h2>
+
+<form onsubmit="return validate()">
+<!-- Submit hone par validation function call hoga -->
+
+<input id="name" placeholder="Name">
+<!-- Name input -->
+
+<br><br>
+
+<input id="email" placeholder="Email">
+<!-- Email input -->
+
+<br><br>
+
+<input id="pass" type="password" placeholder="Password">
+<!-- Password input -->
+
+<br><br>
+
+<button type="submit">Submit</button>
+
+</form>
+
+<p id="result"></p>
+<!-- Success message yahan display hoga -->
+
+<script>
+
+function validate() {
+
+    // Input fields ki values read ki
+    let n = document.getElementById("name").value;
+    let e = document.getElementById("email").value;
+    let p = document.getElementById("pass").value;
+
+    // Empty fields check kiye
+    if(n=="" || e=="" || p=="") {
+        alert("All fields required");
+        return false;
+    }
+
+    // Email valid hai ya nahi check kiya
+    if(!e.includes("@") || !e.includes(".")) {
+        alert("Invalid Email");
+        return false;
+    }
+
+    // Password minimum 6 characters check kiya
+    if(p.length < 6) {
+        alert("Password too short");
+        return false;
+    }
+
+    // Successful validation par message
+    document.getElementById("result").innerHTML =
+    "Form Submitted Successfully";
+
+    return false;
+}
+</script>
+</body>
+</html>
+
+OUTPUT: Valid details par success message.
+
+
+========================================================
+PRACTICAL 6: AREA OF TRIANGLE + GITHUB
+========================================================
+
+PS: Create a program to calculate area of triangle using JavaScript and write steps to create GitHub account and push code.
+
+CODE:
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Area of Triangle</h2>
+
+<!-- Base input -->
+<input id="b" type="number" placeholder="Base">
+
+<!-- Height input -->
+<input id="h" type="number" placeholder="Height">
+
+<button onclick="calculate()">Calculate</button>
+
+<p id="result"></p>
+
+<script>
+
+function calculate() {
+
+    // Base ki value read ki
+    let b = Number(document.getElementById("b").value);
+
+    // Height ki value read ki
+    let h = Number(document.getElementById("h").value);
+
+    // Triangle ka area formula
+    let area = 0.5 * b * h;
+
+    // Result display kiya
+    document.getElementById("result").innerHTML =
+    "Area = " + area;
+}
+
+</script>
+</body>
+</html>
+
+GITHUB STEPS:
+
+1. GitHub account create karo.
+2. New Repository banao.
+3. Repository ka naam enter karo.
+4. Code files upload karo.
+5. Git commands run karo.
+
+GIT COMMANDS:
+
+git init
+// Git repository initialize karta hai
+
+git add .
+// Saari files staging area mein add karta hai
+
+git commit -m "First commit"
+// Changes ka record save karta hai
+
+git branch -M main
+// Branch ka naam main rakhta hai
+
+git remote add origin https://github.com/username/repository.git
+// Local repository ko GitHub se connect karta hai
+
+git push -u origin main
+// Code GitHub par upload karta hai
+
+OUTPUT: Triangle area calculate hoga aur code GitHub par upload hoga.
+
+
+========================================================
+PRACTICAL 7: ADDITION OF TWO NUMBERS + DOCKER
+========================================================
+
+PS: Create a program to perform addition of two numbers using JavaScript and write steps of Docker Container Environment.
+
+CODE:
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Addition of Two Numbers</h2>
+
+<!-- First number input -->
+<input id="a" type="number" placeholder="First Number">
+
+<!-- Second number input -->
+<input id="b" type="number" placeholder="Second Number">
+
+<button onclick="add()">Add</button>
+
+<h3 id="result"></h3>
+
+<script>
+
+function add() {
+
+    // First number read kiya
+    let a = Number(document.getElementById("a").value);
+
+    // Second number read kiya
+    let b = Number(document.getElementById("b").value);
+
+    // Dono numbers add kiye
+    let sum = a + b;
+
+    // Sum display kiya
+    document.getElementById("result").innerHTML =
+    "Sum = " + sum;
+}
+
+</script>
+</body>
+</html>
+
+DOCKERFILE:
+
+# Nginx ki lightweight image use ki
+FROM nginx:alpine
+
+# HTML file ko Nginx ke web folder mein copy kiya
+COPY index.html /usr/share/nginx/html/index.html
+
+# Port 80 expose kiya
+EXPOSE 80
+
+DOCKER COMMANDS:
+
+docker build -t addition-app .
+// Docker image create karta hai
+
+docker run -d -p 8080:80 addition-app
+// Container start karta hai aur port mapping karta hai
+
+docker ps
+// Running containers show karta hai
+
+docker stop container_id
+// Container stop karta hai
+
+OUTPUT: Addition result localhost:8080 par website mein display hoga.
+
+
+========================================================
+PRACTICAL 8: MOVING TRAIN USING EVENT HANDLING
+========================================================
+
+PS: Create a program on moving train using event handling.
+
+CODE:
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<style>
+
+/* Train ki CSS styling */
+#train {
+    font-size: 50px;
+    position: relative;
+    left: 0px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>Moving Train</h2>
+
+<!-- Train ka symbol -->
+<div id="train">🚂</div>
+
+<!-- Start aur Stop buttons -->
+<button onclick="start()">Start</button>
+<button onclick="stop()">Stop</button>
+
+<script>
+
+// Train ki initial position
+let pos = 0;
+
+// Timer variable
+let timer = null;
+
+// Train start karne ka function
+function start() {
+
+    // Agar train already chal rahi hai toh dobara start na ho
+    if(timer !== null) return;
+
+    // Har 100 milliseconds mein function execute hoga
+    timer = setInterval(function() {
+
+        // Position 10 pixel badhai
+        pos = pos + 10;
+
+        // Train ki position update ki
+        document.getElementById("train").style.left =
+        pos + "px";
+
+        // Screen ke end par train ko wapas bheja
+        if(pos > 500) pos = 0;
+
+    },100);
+}
+
+// Train stop karne ka function
+function stop() {
+
+    // Running interval ko stop kiya
+    clearInterval(timer);
+
+    // Timer reset kiya
+    timer = null;
+}
+
+</script>
+</body>
+</html>
+
+OUTPUT: Start par train move aur Stop par train rukegi.
+
+
+========================================================
+PRACTICAL 9: ANGULARJS TWO WAY DATA BINDING
+========================================================
+
+PS: AngularJS Program Demonstrating Two-Way Data Binding Using ng-model and ng-bind.
+
+CODE:
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<!-- AngularJS library internet se connect ki -->
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+</head>
+
+<!-- ng-app AngularJS application start karta hai -->
+<body ng-app="">
+
+<h2>Two Way Data Binding</h2>
+
+<!-- ng-model input ko name variable se connect karta hai -->
+Enter Name:
+<input type="text" ng-model="name">
+
+<!-- ng-bind variable ki value display karta hai -->
+<h3>Hello <span ng-bind="name"></span></h3>
+
+</body>
+</html>
+
+OUTPUT: Input mein Akshra likhne par Hello Akshra display hoga.
+
+
+========================================================
+PRACTICAL 10: ANGULARJS WELCOME MESSAGE
+========================================================
+
+PS: AngularJS Program Using ng-app and ng-controller to Display a Welcome Message.
+
+CODE:
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<!-- AngularJS library connect ki -->
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+</head>
+
+<!-- AngularJS application ka naam myApp -->
+<body ng-app="myApp">
+
+<!-- Controller ko HTML se connect kiya -->
+<div ng-controller="myCtrl">
+
+<!-- Scope ka message display kiya -->
+<h2>{{message}}</h2>
+
+</div>
+
+<script>
+
+// AngularJS module create kiya
+var app = angular.module("myApp", []);
+
+// Controller define kiya
+app.controller("myCtrl", function($scope) {
+
+    // $scope se HTML ko data provide kiya
+    $scope.message = "Welcome to AngularJS!";
+
+});
+
+</script>
+</body>
+</html>
+
+OUTPUT: Welcome to AngularJS!
+
+
+========================================================
+PRACTICAL 11: STUDENT INFORMATION USING NG-REPEAT
+========================================================
+
+PS: AngularJS Program Demonstrating Student Information and Subjects Using Table with ng-repeat.
+
+CODE:
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<!-- AngularJS library -->
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+</head>
+
+<!-- Application aur controller attach kiye -->
+<body ng-app="myApp" ng-controller="myCtrl">
+
+<h2>Student Information</h2>
+
+<!-- Table create ki -->
+<table border="1" cellpadding="10">
+
+<!-- Table headings -->
+<tr>
+<th>Name</th>
+<th>Roll No</th>
+<th>Subject</th>
+</tr>
+
+<!-- ng-repeat array ke har student ko repeat karta hai -->
+<tr ng-repeat="s in students">
+
+<!-- Student ka name -->
+<td>{{s.name}}</td>
+
+<!-- Student ka roll number -->
+<td>{{s.roll}}</td>
+
+<!-- Student ka subject -->
+<td>{{s.subject}}</td>
+
+</tr>
+</table>
+
+<script>
+
+// AngularJS module create kiya
+var app = angular.module("myApp", []);
+
+// Controller create kiya
+app.controller("myCtrl", function($scope) {
+
+    // Students ka array banaya
+    $scope.students = [
+
+    {name:"Akshra", roll:1, subject:"Java"},
+
+    {name:"Vaishnavi", roll:2, subject:"HTML"},
+
+    {name:"Raghav", roll:3, subject:"JavaScript"}
+
+    ];
+
+});
+
+</script>
+</body>
+</html>
+
+OUTPUT: Student details table format mein display hongi.
+
+
+========================================================
+PRACTICAL 12: ANGULARJS EXPRESSIONS
+========================================================
+
+PS: AngularJS Program Demonstrating Use of Expressions with Objects, Arrays and Calculation.
+
+CODE:
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<!-- AngularJS library connect ki -->
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+</head>
+
+<!-- Application aur controller attach kiya -->
+<body ng-app="myApp" ng-controller="myCtrl">
+
+<h2>AngularJS Expressions</h2>
+
+<!-- Object ki name property display ki -->
+<p>Name: {{student.name}}</p>
+
+<!-- Object ki age property display ki -->
+<p>Age: {{student.age}}</p>
+
+<!-- Array ka first element display kiya -->
+<p>Subject 1: {{subjects[0]}}</p>
+
+<!-- Array ka second element display kiya -->
+<p>Subject 2: {{subjects[1]}}</p>
+
+<!-- Mathematical addition -->
+<p>Addition: {{10+20}}</p>
+
+<!-- Mathematical multiplication -->
+<p>Multiplication: {{10*5}}</p>
+
+<script>
+
+// AngularJS application create ki
+var app = angular.module("myApp", []);
+
+// Controller create kiya
+app.controller("myCtrl", function($scope) {
+
+    // Student object create kiya
+    $scope.student = {
+        name: "Akshra",
+        age: 21
+    };
+
+    // Subjects array create kiya
+    $scope.subjects = ["HTML", "JavaScript"];
+
+});
+
+</script>
+</body>
+</html>
+
+OUTPUT:
+
+Name: Akshra
+Age: 21
+Subject 1: HTML
+Subject 2: JavaScript
+Addition: 30
+Multiplication: 50
+
+
+========================================================
+PRACTICAL 13: NODE.JS STATIC WEBSITE
+========================================================
+
+PS: Create a Node.js Application which serves a static website.
+
+FILE 1: INDEX.HTML
+
+<!DOCTYPE html>
+<html>
+<head>
+<!-- Website ka title -->
+<title>My Website</title>
+</head>
+
+<body>
+
+<!-- Website ka heading -->
+<h1>Welcome to My Website</h1>
+
+<!-- Website ka paragraph -->
+<p>This is my static website.</p>
+
+</body>
+</html>
+
+
+FILE 2: SERVER.JS
+
+// HTTP module import kiya
+const http = require("http");
+
+// File System module import kiya
+const fs = require("fs");
+
+// Path module import kiya
+const path = require("path");
+
+// HTTP server create kiya
+const server = http.createServer((req,res) => {
+
+    // HTML file read ki
+    fs.readFile(
+    path.join(__dirname,"index.html"),
+    (err,data) => {
+
+        // Agar error aaya toh error response
+        if(err) {
+            res.writeHead(500);
+            res.end("Server Error");
+            return;
+        }
+
+        // Status 200 successful response batata hai
+        res.writeHead(200, {
+            "Content-Type":"text/html"
+        });
+
+        // HTML data browser ko send kiya
+        res.end(data);
+    });
+});
+
+// Port 3000 par server start kiya
+server.listen(3000, () => {
+
+    // Console mein message display kiya
+    console.log("Server running on port 3000");
+
+});
+
+COMMAND:
+
+node server.js
+
+// Server start karne ke liye
+
+BROWSER:
+
+http://localhost:3000
+
+OUTPUT: Welcome to My Website display hoga.
+
+
+========================================================
+PRACTICAL 14: FACTORIAL USING JAVASCRIPT + AWS
+========================================================
+
+PS: Create a program to perform factorial of a number using JavaScript and write steps to deploy/host website on AWS EC2 or Elastic Beanstalk.
+
+CODE:
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Factorial Calculator</h2>
+
+<!-- Number input -->
+<input type="number" id="num" placeholder="Enter Number">
+
+<!-- Calculate button -->
+<button onclick="factorial()">Calculate</button>
+
+<!-- Result display -->
+<h3 id="result"></h3>
+
+<script>
+
+// Factorial calculate karne ka function
+function factorial() {
+
+    // User se number read kiya
+    let n = Number(document.getElementById("num").value);
+
+    // Negative aur invalid number check kiya
+    if(!Number.isInteger(n) || n < 0 || n > 170) {
+
+        document.getElementById("result").innerHTML =
+        "Enter number between 0 and 170";
+
+        return;
+    }
+
+    // Factorial ki initial value 1 rakhi
+    let fact = 1;
+
+    // Loop 1 se n tak chalega
+    for(let i=1; i<=n; i++) {
+
+        // Har number se multiply kiya
+        fact = fact * i;
+    }
+
+    // Final factorial display kiya
+    document.getElementById("result").innerHTML =
+    "Factorial = " + fact;
+}
+
+</script>
+</body>
+</html>
+
+AWS DEPLOYMENT STEPS:
+
+1. AWS account login karo.
+2. EC2 service open karo.
+3. Launch Instance click karo.
+4. Amazon Linux select karo.
+5. Instance launch karo.
+6. Security Group mein HTTP access allow karo.
+7. SSH se instance connect karo.
+8. Apache ya Nginx install karo.
+9. HTML file web server folder mein upload karo.
+10. Public IP se website open karo.
+
+OUTPUT: 5 ka factorial = 120. Website AWS par host hogi.
+
+
+========================================================
+PRACTICAL 15: RESPONSIVE CONTACT FORM
+========================================================
+
+PS: Develop a responsive Website Contact Form using HTML, CSS and Bootstrap.
+
+CODE:
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Contact Form</title>
+
+<!-- Bootstrap CSS connect ki -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+<!-- Main container with top margin -->
+
+<div class="card p-4 mx-auto" style="max-width:500px">
+<!-- Centered card create kiya -->
+
+<h2 class="text-center">Contact Us</h2>
+
+<form>
+
+<!-- User ka name -->
+<input type="text" class="form-control mb-3"
+placeholder="Enter Name" required>
+
+<!-- User ka email -->
+<input type="email" class="form-control mb-3"
+placeholder="Enter Email" required>
+
+<!-- Subject input -->
+<input type="text" class="form-control mb-3"
+placeholder="Enter Subject" required>
+
+<!-- Message likhne ke liye textarea -->
+<textarea class="form-control mb-3"
+placeholder="Enter Message" required>
+</textarea>
+
+<!-- Form submit button -->
+<button type="submit" class="btn btn-primary w-100">
+Send Message
+</button>
+
+</form>
+</div>
+</div>
+
+</body>
+</html>
+
+OUTPUT: Responsive contact form with name, email, subject and message fields.
+
+
+========================================================
+IMPORTANT HTML TAGS AND FUNCTIONS REVISION
+========================================================
+
+<!DOCTYPE html>
+HTML5 document declare karta hai.
+
+<html>
+HTML page start karta hai.
+
+<head>
+Page ki information aur settings rakhta hai.
+
+<title>
+Browser tab ka title set karta hai.
+
+<body>
+Webpage ka visible content rakhta hai.
+
+<h1>
+Main heading.
+
+<h2>
+Subheading.
+
+<p>
+Paragraph.
+
+<div>
+Content ko group karta hai.
+
+<input>
+User se input leta hai.
+
+<button>
+Clickable button banata hai.
+
+<form>
+Input fields ko group karta hai.
+
+<a>
+Hyperlink create karta hai.
+
+<br>
+Line break deta hai.
+
+<style>
+CSS likhne ke liye.
+
+<script>
+JavaScript likhne ke liye.
+
+<link>
+External CSS connect karta hai.
+
+<table>
+Table create karta hai.
+
+<tr>
+Table row.
+
+<th>
+Table heading.
+
+<td>
+Table data.
+
+<textarea>
+Multi-line input field.
+
+========================================================
+IMPORTANT JAVASCRIPT FUNCTIONS
+========================================================
+
+getElementById()
+HTML element access karta hai.
+
+innerHTML
+Element ke andar content display karta hai.
+
+onclick
+Button click event handle karta hai.
+
+alert()
+Popup message show karta hai.
+
+Number()
+String ko number mein convert karta hai.
+
+JSON.parse()
+JSON ko JavaScript object mein convert karta hai.
+
+setInterval()
+Fixed interval par function execute karta hai.
+
+clearInterval()
+Interval stop karta hai.
+
+========================================================
+IMPORTANT ANGULARJS DIRECTIVES
+========================================================
+
+ng-app
+AngularJS application start karta hai.
+
+ng-model
+Input aur variable ko bind karta hai.
+
+ng-bind
+Variable ki value display karta hai.
+
+ng-controller
+Controller attach karta hai.
+
+ng-repeat
+Array ke elements repeat karta hai.
+
+$scope
+Controller aur HTML ke beech data share karta hai.
+
+{{ }}
+AngularJS expression likhne ke liye.
+
+========================================================
+END OF PRACTICAL FILE
+========================================================
